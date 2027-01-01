@@ -53,7 +53,7 @@ def block(d, x, y, text, font, size, fill=0, grid=None):
 
 
 def main(out, reg, ita, inter=None):
-    label = ImageFont.truetype("/System/Library/Fonts/Helvetica.ttc", 15)
+    label = ImageFont.truetype(reg, 15)
     W = 1600
     img = Image.new("L", (W, 4000), 255)
     d = ImageDraw.Draw(img)
