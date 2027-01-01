@@ -1,0 +1,10 @@
+family = "Inscribe Mono"
+source = "sources/inter-mono"
+# The original already has a tailed l, a serifed I and a slashed zero.
+features = ["cv10", "ss01"]
+
+[files]
+"InterMono-Regular.ttf" = "Regular"
+"InterMono-Italic.ttf" = "Italic"
+"InterMono-Bold.ttf" = "Bold"
+"InterMono-BoldItalic.ttf" = "Bold Italic"

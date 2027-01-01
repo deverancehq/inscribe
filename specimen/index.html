@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inscribe specimen</title>
+<style>
+  @font-face { font-family:"Inscribe Sans"; src:url(../fonts/sans/InscribeSans-Variable.woff2); font-weight:100 900; }
+  @font-face { font-family:"Inscribe Display"; src:url(../fonts/display/InscribeDisplay-Variable.woff2); font-weight:100 900; }
+  @font-face { font-family:"Inscribe Mono"; src:url(../fonts/mono/InscribeMono-Regular.woff2); font-weight:400; }
+  @font-face { font-family:"Inscribe Mono"; src:url(../fonts/mono/InscribeMono-Bold.woff2); font-weight:700; }
+  :root { color-scheme:light dark; --bg:#fff; --ink:#000; --line:#ddd; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#000; --ink:#fff; --line:#333; } }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--bg); color:var(--ink); font:16px/1.5 "Inscribe Sans", sans-serif; padding:24px clamp(16px,4vw,56px) 64px; }
+  .controls { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); padding:12px 0; display:flex; flex-wrap:wrap; gap:12px 32px; }
+  h2 { font-size:1rem; margin:48px 0 8px; }
+  [contenteditable] { font-size:var(--size, 64px); font-weight:var(--w, 500); line-height:1.25; overflow-wrap:anywhere; }
+</style>
+</head>
+<body>
+<div class="controls">
+  <label>Size <input type="range" min="12" max="160" value="64" data-var="--size" data-unit="px"></label>
+  <label>Weight <input type="range" min="100" max="900" step="100" value="500" data-var="--w" data-unit=""></label>
+</div>
+<h2>Inscribe Sans</h2>
+<p contenteditable style='font-family:"Inscribe Sans"'>Illegal Giants, 0469. The quick brown fox jumps over the lazy dog.</p>
+<h2>Inscribe Display</h2>
+<p contenteditable style='font-family:"Inscribe Display"'>Open, and yours.</p>
+<h2>Inscribe Mono</h2>
+<p contenteditable style='font-family:"Inscribe Mono"'>if (G0 != O9) { l1I(); }</p>
+<script>
+  for (const input of document.querySelectorAll("input"))
+    input.oninput = () => document.body.style.setProperty(input.dataset.var, input.value + input.dataset.unit);
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+family = "Inscribe Display"
+source = "sources/inter"
+opsz = 32
+features = ["cv05", "cv08", "cv10", "ss01", "zero"]
+
+[files]
+"InterVariable.ttf" = "Regular"
+"InterVariable-Italic.ttf" = "Italic"
