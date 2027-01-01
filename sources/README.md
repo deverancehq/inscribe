@@ -1,6 +1,13 @@
 # Originals
 
-Unmodified files from upstream releases. Do not edit them; change `config/` instead.
+- `*.ttf`: unmodified release files. `scripts/build.py` builds Inscribe from these. Do not edit them.
+- `src/`: our copy of each project's design sources, free to edit. The build does not compile them
+  yet, so a change there does not reach the fonts until it does.
+
+| `src/` folder | Copied from |
+|---|---|
+| `inter/src/` | [rsms/inter `src/` at v4.1](https://github.com/rsms/inter/tree/e3a3d4c57d5ecc01453a575621882a384c1995a3/src) |
+| `inter-mono/src/` | [Joyouou/inter-mono `sources/` at v1.702](https://github.com/Joyouou/inter-mono/tree/0a5ab7931ddbadd37bb8e7ecc0875cccd99ce64b/sources) |
 
 | Folder | Release | Zip SHA-256 |
 |---|---|---|

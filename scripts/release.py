@@ -1,4 +1,7 @@
-"""Open the release pull request, as you: next version, changelog, branch, push, PR."""
+"""Open the next release pull request, as you.
+
+Run on develop: first the version bump into develop, then, once merged, develop into main.
+"""
 import datetime
 import re
 import subprocess
@@ -30,10 +33,14 @@ assert next_version("0.1.0", ["docs: a"]) is None
 
 
 def main():
-    if run("git", "status", "--porcelain") or run("git", "branch", "--show-current") != "main":
-        raise SystemExit("run this on a clean main")
+    if run("git", "status", "--porcelain") or run("git", "branch", "--show-current") != "develop":
+        raise SystemExit("run this on a clean develop")
     run("git", "pull", "--ff-only", "--tags")
     current = (ROOT / "version.txt").read_text().strip()
+    if not run("git", "tag", "--list", f"v{current}"):  # bumped, not yet released
+        print(run("gh", "pr", "create", "--base", "main", "--head", "develop",
+                  "--title", f"chore(release): {current}", "--body", f"Release {current}."))
+        return
     subjects = run("git", "log", f"v{current}..HEAD", "--format=%s").splitlines()
     version = next_version(current, subjects)
     if not version:
@@ -47,8 +54,8 @@ def main():
     run("git", "switch", "-c", f"release/{version}")
     run("git", "commit", "-am", title)
     run("git", "push", "-u", "origin", f"release/{version}")
-    print(run("gh", "pr", "create", "--title", title, "--body", notes))
-    run("git", "switch", "main")
+    print(run("gh", "pr", "create", "--base", "develop", "--title", title, "--body", notes))
+    run("git", "switch", "develop")
 
 
 if __name__ == "__main__":
