@@ -2,7 +2,7 @@
 
 - Branch from `develop` and open pull requests against it. `main` only holds releases.
   Both are protected: changes land through a pull request with a green CI.
-- Do not edit the `.ttf` files in `sources/`. Change `config/`, `scripts/` or `sources/*/src/`.
+- Do not edit the `.ttf` files in `sources/`. Change `config/`, `scripts/` or `sources/*/source/`.
 - Build and check before opening a pull request (see [Build](README.md#build)).
 - If glyphs change, redraw the images: `.venv/bin/python scripts/preview.py`.
 - Pull request titles follow [Conventional Commits](https://www.conventionalcommits.org):
