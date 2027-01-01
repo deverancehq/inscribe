@@ -4,3 +4,6 @@ __pycache__/
 .venv/
 .impeccable/
 /inter-vs-inter-tight.html
+build/
+master_ufo/
+instance_ufo/
